@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# Environment & Secrets (JANGAN PERNAH COMMIT CREDENTIALS)
+.env
+*.pem
+*.key
+
+# Docker / Local Data
+pg_data/
+*.log
