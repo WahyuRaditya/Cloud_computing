@@ -1,0 +1,17 @@
+{
+  "Rules": [
+    {
+      "ID": "ArchiveOldReservationsAfter90Days",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "reservations/"
+      },
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    }
+  ]
+}
