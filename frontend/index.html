@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Reservasi Hotel Mini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Sistem Reservasi Hotel Mini</h1>
+    <p class="subtitle">Aplikasi Multi-Tier Cloud Computing (BTIW-050)</p>
+
+    <section class="card">
+      <h2>Buat Reservasi Baru</h2>
+      <form id="reservation-form">
+        <label>Nama Tamu
+          <input type="text" id="guest_name" required placeholder="Contoh: Budi Santoso" />
+        </label>
+        <label>Kamar
+          <select id="room_number" required>
+            <option value="101">101 - Standard Twin (Rp450.000/malam)</option>
+            <option value="102">102 - Deluxe Queen (Rp650.000/malam)</option>
+            <option value="201">201 - Executive Suite (Rp1.150.000/malam)</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Check-In <input type="date" id="check_in" required /></label>
+          <label>Check-Out <input type="date" id="check_out" required /></label>
+        </div>
+        <button type="submit">Simpan Reservasi</button>
+      </form>
+      <p id="status-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Reservasi</h2>
+      <div id="reservations-list">Memuat data...</div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: hotel_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hotel_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hotel_pass_aman}
+      POSTGRES_DB: ${POSTGRES_DB:-hotel_db}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hotel_admin} -d ${POSTGRES_DB:-hotel_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hotel_backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-hotel_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-hotel_pass_aman}
+      DB_NAME: ${POSTGRES_DB:-hotel_db}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-}
+      AWS_REGION: ${AWS_REGION:-ap-southeast-1}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal_net
+      - proxy_net
+
+  frontend:
+    image: nginx:1.25-alpine
+    container_name: hotel_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/index.html:/usr/share/nginx/html/index.html:ro
+      - ./frontend/style.css:/usr/share/nginx/html/style.css:ro
+      - ./frontend/app.js:/usr/share/nginx/html/app.js:ro
+    depends_on:
+      - backend
+    networks:
+      - proxy_net
+
+volumes:
+  pg_data:
+    name: hotel_pg_data
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: true
+  proxy_net:
+    driver: bridge
